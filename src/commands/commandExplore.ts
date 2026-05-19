@@ -11,10 +11,15 @@ export async function commandExplore(state: State, ...args: string[]) {
     }
 
     try {
+        console.log(`Exploring ${location}...`);
         locationData = await state.pokeAPI.fetchLocation(location);
-        console.log(locationData);
-        return;
+
+        console.log(`Pokemon found:`);
+        for(let i = 0; i < locationData.encounters.length; i++) {
+            console.log(`- ${locationData.encounters[i].pokemon.name}`);
+        }
     } catch (error) {
         console.log("Error: ", error);
     }
+    return;
 }  
