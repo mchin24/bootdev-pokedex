@@ -17,7 +17,7 @@ export function startREPL(state: State) {
         const command = cleanedInput[0];
         const commands = state.commands;
         if (command in commands) {
-            commands[command].callback(state);
+            commands[command].callback(state, ...cleanedInput.slice(1));
         } else {
             console.log('Unknown command');
         }

@@ -36,13 +36,19 @@ export class PokeAPI {
       return cacheEntry;
     }
 
-    const resp = await fetch(`${PokeAPI.baseURL}/location/${locationName}`);
+    const resp = await fetch(`${PokeAPI.baseURL}/location-area/${locationName}`);
     if (!resp.ok) {
       throw new Error(`Failed to fetch location: ${resp.status} ${resp.statusText}`);
     }
 
     const data = await resp.json();
-    const location: Location = {id: data.id, name: data.name, url: data.url}
+    let  encounters: PokemonEncounter[] = [];
+    for(let i = 0; i < data.pokemon_encounters.length; i++) {
+      encounters.push({ pokemon: { name: data.pokemon_encounters[i].pokemon.name, url: data.pokemon_encounters[i].pokemon.url } });
+    }
+
+    const location: Location = {id: data.id, name: data.name, encounters: encounters};
+
 
     // cache results for next time
     this.locationCache.add(locationName, location);
@@ -60,5 +66,14 @@ export type ShallowLocations = {
 export type Location = {
   "id": number,
   "name": string,
-  "url": string
+  "encounters": PokemonEncounter[]
 };
+
+export type PokemonEncounter = {
+  pokemon: Pokemon
+}
+
+export type Pokemon = {
+  name: string,
+  url: string
+}
