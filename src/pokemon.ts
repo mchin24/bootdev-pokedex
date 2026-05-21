@@ -68,7 +68,22 @@ export class PokeAPI {
     }
 
     const data = await resp.json();
-    const pokemon: Pokemon = { name: data.name, id: data.id, base_experience: data.base_experience };
+    const pokemon: Pokemon = { 
+      name: data.name, 
+      id: data.id, 
+      base_experience: data.base_experience,
+      height: data.height,
+      weight: data.weight,
+      stats: {
+        hp: data.stats.find((s: any) => s.stat.name === "hp")?.base_stat || 0,
+        attack: data.stats.find((s: any) => s.stat.name === "attack")?.base_stat || 0,
+        defense: data.stats.find((s: any) => s.stat.name === "defense")?.base_stat || 0,
+        special_attack: data.stats.find((s: any) => s.stat.name === "special-attack")?.base_stat || 0,
+        special_defense: data.stats.find((s: any) => s.stat.name === "special-defense")?.base_stat || 0,
+        speed: data.stats.find((s: any) => s.stat.name === "speed")?.base_stat || 0
+      },
+      types: data.types.map((t: any) => t.type.name)
+    };
 
     // cache the result
     this.pokeCache.add(pokemonName, pokemon);
@@ -100,4 +115,15 @@ export type Pokemon = {
   id: number,
   name: string,
   base_experience: number
+  height: number,
+  weight: number
+  stats: {
+    hp: number,
+    attack: number,
+    defense: number,
+    special_attack: number,
+    special_defense: number,
+    speed: number 
+  },
+  types: string[]
 }
