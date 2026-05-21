@@ -2,6 +2,7 @@ import { commandHelp } from "./commandHelp.js";
 import { commandExit } from "./commandExit.js";
 import { commandMap, commandMapb } from "./commandMap.js";
 import { commandExplore } from "./commandExplore.js";
+import { commandCatch } from "./commandCatch.js";
 
 import type { CLICommand } from "../state.js";
 
@@ -31,6 +32,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "explore",
       description: "Displays a list of the Pokemon within the given location.",
       callback: commandExplore
+    },
+    catch: {
+      name: "catch",
+      description: "Catches a pokemon and adds it to your pokedex.",
+      callback: commandCatch
     }
   };
 }
