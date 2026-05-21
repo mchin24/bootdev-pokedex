@@ -3,14 +3,14 @@ import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
-  private locationCache = new Cache(3000 * 60); // 3 min cache
+  private pokeCache = new Cache(3000 * 60); // 3 min cache
 
   constructor() {}
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
     const url = pageURL ? pageURL : `${PokeAPI.baseURL}/location-area/?offset=0&limit=20`;
     // check cache first
-    const cacheEntry = this.locationCache.get<ShallowLocations>(url);
+    const cacheEntry = this.pokeCache.get<ShallowLocations>(url);
     if(cacheEntry) {
       console.log("Cache hit for locations");
       return cacheEntry;
@@ -24,14 +24,14 @@ export class PokeAPI {
     const data: ShallowLocations = await resp.json();
 
     // cache results for next time
-    this.locationCache.add(url, data);
+    this.pokeCache.add(url, data);
   
     return data;
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
     // check cache first
-    const cacheEntry = this.locationCache.get<Location>(locationName);
+    const cacheEntry = this.pokeCache.get<Location>(locationName);
     if(cacheEntry) {
       return cacheEntry;
     }
@@ -51,7 +51,7 @@ export class PokeAPI {
 
 
     // cache results for next time
-    this.locationCache.add(locationName, location);
+    this.pokeCache.add(locationName, location);
     return location;
   }
 }
