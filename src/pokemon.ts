@@ -70,7 +70,10 @@ export type Location = {
 };
 
 export type PokemonEncounter = {
-  pokemon: Pokemon
+  pokemon: {
+    name: string,
+    url: string
+  }
 }
 
 export type Pokemon = {
