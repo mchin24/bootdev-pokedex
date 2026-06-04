@@ -4,6 +4,7 @@ import { commandMap, commandMapb } from "./commandMap.js";
 import { commandExplore } from "./commandExplore.js";
 import { commandCatch } from "./commandCatch.js";
 import { commandInspect } from "./commandInspect.js";
+import { commandPokedex } from "./commandPokedex.js";
 
 import type { CLICommand } from "../state.js";
 
@@ -43,6 +44,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "inspect",
       description: "Displays detailed information about a pokemon in your pokedex.",
       callback: commandInspect
+    },
+    pokedex: {
+      name: "pokedex",
+      description: "Displays a list of all the Pokemon you've caught.",
+      callback: commandPokedex
     }
   };
 }
